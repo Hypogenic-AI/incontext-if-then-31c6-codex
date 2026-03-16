@@ -1,0 +1,28 @@
+idea:
+  title: In-context If-Then Capacity
+  domain: nlp
+  hypothesis: 'The ability of large language models to follow conditional instructions
+    (e.g., "every time you mention a dog, also mention a cat") is inconsistent, resulting
+    in both false positives and false negatives. This research will investigate whether
+    the capacity to follow such conditional instructions is consistent across different
+    instruction types and whether it can be quantitatively measured.
+
+    '
+  background:
+    description: 'LLMs have gotten pretty good at instruction following. However,
+      I have noticed that if I set certain instructions to trigger conditionally (make
+      sure that every time you mention a dog you also mention a cat in this story)
+      they often misfire (both false positives and false negatives). Is the models
+      ability to follow instructions conditionally somewhat consistent over different
+      kinds of instructions? If so, can we measure its capacity to follow such instructions?
+
+      '
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/rgdEAXxrE5GSUL18JONM
+    idea_id: in_context_if_then_capacity_20260316_020353_f176d19f
+    created_at: '2026-03-16T02:03:53.196745'
+    status: submitted
+    github_repo_name: incontext-if-then-31c6-codex
+    github_repo_url: https://github.com/Hypogenic-AI/incontext-if-then-31c6-codex
