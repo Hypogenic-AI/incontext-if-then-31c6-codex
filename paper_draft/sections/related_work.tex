@@ -1,0 +1,10 @@
+\section{Related Work}
+\label{sec:related_work}
+
+\para{{\bf Verifiable instruction-following benchmarks.}} \ifeval introduced rule-checkable instruction constraints and showed that even strong LLMs fail nontrivially \cite{zhou2023ifeval}. CFBench broadened constraint-following coverage and highlighted compositional difficulty \cite{zhang2024cfbench}. Our work builds on this line by isolating conditional if-then behavior and decomposing error types into FP and FN.
+
+\para{{\bf Evaluation protocol sensitivity.}} ReIFE demonstrates that evaluator choice and protocol details can materially change conclusions \cite{xu2024reife}. We therefore prioritize deterministic checks for marker-token conditions rather than LLM judges. This design reduces evaluator variance and supports exact regression testing.
+
+\para{{\bf Robustness to conflicting instructions.}} Prompt-injection robustness studies show that conflicting or adversarial context can redirect model behavior \cite{li2023promptinjection}. We incorporate this perspective via a conflict regime that appends contradictory suffixes, allowing us to measure conditional reliability under explicit instruction tension.
+
+\para{{\bf Alignment and instruction data.}} Self-Instruct and follow-up alignment work emphasize the value and limits of instruction supervision \cite{wang2022selfinstruct,zhao2024icl}. Large-scale diagnostics continue to report heterogeneous adherence across capabilities \cite{whencantfollow2025}. We complement this literature with a focused, low-overhead diagnostic for conditional logic.

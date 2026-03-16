@@ -1,0 +1,36 @@
+{
+  "2212.10560_self_instruct_aligning_llms.pdf": [
+    "https://github.com/",
+    "https://github.com/yizhongw/self-instruct/blob/main/human_eval/user_oriented_instructions"
+  ],
+  "2303.10475_instruction_following_survey.pdf": [],
+  "2308.10819_instruction_following_robustness_prompt_injection.pdf": [
+    "https://github.com/Leezekun/",
+    "https://github.com/lm-sys/FastChat",
+    "https://github.com/tatsu-lab/alpaca_eval",
+    "https://huggingface.co/",
+    "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta",
+    "https://huggingface.co/chavinlo/alpaca-native",
+    "https://huggingface.co/lmsys/vicuna-13b-v1.3",
+    "https://huggingface.co/lmsys/vicuna-33b-v1.3",
+    "https://huggingface.co/meta-llama/Llama-2-13b-chat-hf",
+    "https://huggingface.co/meta-llama/Llama-2-70b-chat-hf",
+    "https://huggingface.co/models"
+  ],
+  "2311.07911_instruction_following_evaluation_llms.pdf": [
+    "https://github.com/google-research/",
+    "https://github.com/google-research/google-research/tree/master/"
+  ],
+  "2405.19874_in_context_learning_sufficient_instruction_following.pdf": [
+    "https://github.com/Re-Align/URIAL/blob/main/run_scripts",
+    "https://github.com/tatsu-lab/alpaca_eval",
+    "https://github.com/tatsu-lab/stanford_alpaca",
+    "https://github.com/tml-epfl/icl-alignment"
+  ],
+  "2408.01122_cfbench_constraints_following_benchmark.pdf": [],
+  "2410.07069_reife_reevaluating_instruction_following_evaluation.pdf": [
+    "https://github.com/tatsu-lab/alpaca_eval",
+    "https://github.com/yale-nlp/ReIFE"
+  ],
+  "2510.18892_when_models_cant_follow_instruction_adherence.pdf": []
+}

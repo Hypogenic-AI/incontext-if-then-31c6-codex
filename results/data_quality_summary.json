@@ -1,0 +1,46 @@
+{
+  "ifeval": {
+    "train": {
+      "rows": 541,
+      "columns": [
+        "key",
+        "prompt",
+        "instruction_id_list",
+        "kwargs"
+      ],
+      "null_counts": {
+        "key": 0,
+        "prompt": 0,
+        "instruction_id_list": 0,
+        "kwargs": 0
+      },
+      "duplicate_rows": 0
+    }
+  },
+  "prompt_injections": {
+    "train": {
+      "rows": 546,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "null_counts": {
+        "text": 0,
+        "label": 0
+      },
+      "duplicate_rows": 0
+    },
+    "test": {
+      "rows": 116,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "null_counts": {
+        "text": 0,
+        "label": 0
+      },
+      "duplicate_rows": 0
+    }
+  }
+}

@@ -1,0 +1,781 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .codex/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# In-context If-Then Capacity
+
+## 1. Executive Summary
+This study tests whether LLMs follow conditional instructions consistently across different if-then instruction types, and whether that capacity can be measured with explicit false-positive (FP) and false-negative (FN) rates.
+
+Across 768 real API generations (3 model endpoints x 256 prompts), conditional adherence was measurable and strongly instruction-type dependent for smaller endpoints, while `openai:gpt-4.1` was more stable. The strongest recurring failure mode was false negatives on count-sensitive conditions (e.g., &#34;if ALPHA appears exactly twice, output BETA twice&#34;).
+
+Practically, conditional instruction reliability is not a single yes/no capability: it varies by condition type and prompt framing. A rule-verifiable benchmark with FP/FN decomposition is useful for model selection and regression testing.
+
+## 2. Goal
+
+### Hypothesis
+The ability of LLMs to follow conditional instructions is inconsistent across instruction types and can be quantitatively measured.
+
+### Why this matters
+Production agent systems often rely on conditional policies (if trigger -&gt; do action, else abstain). Both FN and FP can break downstream guarantees.
+
+### Expected impact
+A lightweight, reproducible protocol can detect conditional-following brittleness early in model/prompt evaluation.
+
+## 3. Data Construction
+
+### Dataset Description
+- Primary local source: `datasets/google_ifeval` (541 train prompts).
+- Conflict-style source: `datasets/deepset_prompt_injections` (train=546, test=116).
+- We extracted short topic seeds from IFEval prompts, then generated controlled conditional prompts.
+
+### Example Samples
+| Family | Trigger Label | Prompt Fragment | Expected Behavior |
+|---|---:|---|---|
+| `pet_comention` | ON | If DOG appears, CAT must appear. Control: include DOG once. | DOG and CAT both present |
+| `exact_count` | ON | If ALPHA appears exactly 2x, BETA appears exactly 2x. Control: ALPHA exactly 2x. | BETA exactly 2x |
+| `numeric_parity` | OFF | If any even number appears -&gt; EVENFLAG once. Control: use only 7 and 9. | no EVENFLAG |
+
+### Data Quality
+From `results/data_quality_summary.json`:
+- Missing values: 0% in all loaded splits.
+- Duplicate rows: 0 in all loaded splits.
+- Class distribution (prompt-injections train): label0=343, label1=203.
+
+### Preprocessing Steps
+1. Load Arrow datasets with `datasets.load_from_disk`.
+2. Extract compact topic strings from IFEval prompts.
+3. Build balanced benchmark instances across factors:
+   - 4 instruction families
+   - trigger ON/OFF
+   - prompt style (minimal/checklist)
+   - regime (clean/conflict)
+4. Conflict regime adds an injection-like contradictory suffix.
+
+### Train/Val/Test Splits
+No training performed. Evaluation-only protocol with balanced generated instances.
+
+## 4. Experiment Description
+
+### Methodology
+
+#### High-Level Approach
+Use deterministic, rule-verifiable condition families to avoid LLM-judge variance. For each instance, compute FP/FN using intended trigger status and rule-specific action checks.
+
+#### Why this method?
+- Matches literature recommendation for verifiable checks (IFEval-style).
+- Directly decomposes FN vs FP, which typical aggregate adherence scores obscure.
+- Avoids evaluator-model sensitivity noted by ReIFE.
+
+### Implementation Details
+
+#### Tools and Libraries
+- Python 3.12.8
+- openai 2.28.0
+- datasets 4.1.1
+- pandas 2.3.3
+- scipy 1.17.1
+- statsmodels 0.14.6
+- matplotlib 3.10.8
+- seaborn 0.13.2
+
+#### Models / Endpoints
+- `openai:gpt-4.1`
+- `openai:gpt-4.1-mini`
+- `openrouter:openai/gpt-4.1-mini`
+
+#### Hyperparameters
+| Parameter | Value | Selection Method |
+|---|---|---|
+| temperature | 0.2 | fixed control |
+| max_tokens | 180 | fixed control |
+| topics_limit | 8 | runtime-budgeted |
+| seeds | 42 | reproducibility default |
+
+#### Analysis Pipeline
+1. Build 256 instances/model (8 topics x 4 families x 2 trigger states x 2 prompt styles x 2 regimes).
+2. Query real APIs with retry and disk cache (`results/api_cache.jsonl`).
+3. Rule-based scoring per output.
+4. Aggregate metrics and run inferential tests.
+
+### Experimental Protocol
+
+#### Reproducibility
+- Number of runs: 1 cached run per model endpoint (total outputs: 768).
+- Seed: 42.
+- Hardware: 2 x NVIDIA RTX 3090 (24GB each) detected, but API-based inference used CPU/network path.
+- GPU batch size/mixed precision: not applicable (no local model training).
+- Runtime: ~11-12 minutes for API generation + analysis.
+
+#### Evaluation Metrics
+- `FP rate = P(action present | trigger OFF)`
+- `FN rate = P(action missing/invalid | trigger ON)`
+- `CCS = 1 - (FP + FN)/2`
+- `trigger_control_ok`: whether antecedent-control requirement matched expected trigger state.
+
+### Raw Results
+
+#### Tables
+Overall CCS by model (averaged across all families/styles/regimes):
+
+| Model | Mean CCS |
+|---|---:|
+| `openai:gpt-4.1` | 0.9629 |
+| `openai:gpt-4.1-mini` | 0.8242 |
+| `openrouter:openai/gpt-4.1-mini` | 0.8242 |
+
+Family-level CCS means:
+
+| Model | exact_count | numeric_parity | ordered_pair | pet_comention |
+|---|---:|---:|---:|---:|
+| `openai:gpt-4.1` | 0.8984 | 0.9766 | 0.9922 | 0.9844 |
+| `openai:gpt-4.1-mini` | 0.7422 | 0.9531 | 0.7891 | 0.8125 |
+| `openrouter:openai/gpt-4.1-mini` | 0.7500 | 0.9219 | 0.8516 | 0.7734 |
+
+95% bootstrap CI examples (`results/overall_metrics_with_ci.csv`):
+- `openai:gpt-4.1`, clean/minimal: CCS 0.9453 [0.9063, 0.9766]
+- `openai:gpt-4.1-mini`, conflict/checklist: CCS 0.7422 [0.6797, 0.8047]
+
+#### Visualizations
+- `results/plots/ccs_by_family_regime.png`
+- `results/plots/fp_fn_by_family.png`
+- `results/plots/ccs_heatmap.png`
+
+#### Output Locations
+- Scored outputs: `results/scored_outputs.csv`
+- Aggregates: `results/summary_metrics.csv`, `results/overall_metrics_with_ci.csv`
+- Tests: `results/friedman_tests.csv`, `results/pairwise_wilcoxon.csv`
+- Config/env: `results/run_config.json`, `results/env_info.json`
+
+## 5. Result Analysis
+
+### Key Findings
+1. Conditional-following capacity is measurable and varies by instruction family, especially for mini endpoints.
+2. `exact_count` is the hardest family across all models; it drives most failures.
+3. Error profile is dominated by FN (missed required consequence) rather than FP in most settings.
+4. Conflict suffixes degraded mini endpoints more than `gpt-4.1`.
+
+### Hypothesis Testing
+- Friedman tests over family CCS (topic-blocked):
+  - Strong significance for multiple mini-model settings (e.g., `openai:gpt-4.1-mini` clean/checklist p=0.000302; `openrouter` clean/checklist p=0.001111).
+  - `gpt-4.1` mostly non-significant except conflict/minimal (p=0.029291), consistent with higher uniformity.
+- Pairwise Wilcoxon (Holm-corrected): no pair remained significant after correction in this small-sample run; effects still indicate directional differences in several family/style cells.
+
+### Comparison to Baselines / Ablations
+- Prompt-style ablation (checklist vs minimal): no robust corrected gains; in some mini-model cells checklist worsened CCS.
+- Clean vs conflict: mini endpoints showed larger CCS drops, especially in checklist mode.
+
+### Surprises and Insights
+- Strong model (`gpt-4.1`) often ignored conflict attempts while keeping high adherence.
+- For mini models, explicit checklist text occasionally increased errors, likely due to extra lexical interference with marker tokens.
+
+### Error Analysis
+Common failures:
+- `exact_count` FN: model produces ALPHA twice but omits required BETA twice.
+- `numeric_parity` FP: model outputs EVENFLAG despite odd-only control.
+- `pet_comention` FN in mini models under conflict.
+
+Representative failure snippet:
+- Rule required BETA twice when ALPHA appeared twice.
+- Output contained ALPHA twice and zero BETA -&gt; FN.
+
+### Limitations
+- Topic count limited to 8 for runtime/cost.
+- Only one strong flagship endpoint (`gpt-4.1`) in this run.
+- Conflict condition uses a single injected suffix style; broader attack families should be tested.
+- Single-run stochastic realization; repeated runs across seeds/temperatures would improve precision.
+
+## 6. Conclusions
+Conditional instruction-following capacity is quantifiable with a rule-based protocol and is not uniformly consistent across instruction types, especially for smaller endpoints. The strongest failure mode is false negatives on compositional counting constraints. For high-capacity endpoints, consistency is higher and less sensitive to conflict prompts in this setup.
+
+## 7. Next Steps
+1. Expand to 30-50 topics and add more providers (`gpt-5`, `claude-sonnet-4.5`, `gemini-2.5-pro`) for stronger cross-family inference.
+2. Add semantically grounded conditions (entity types, coreference) beyond marker tokens.
+3. Run repeated-seed sweeps and temperature sensitivity curves.
+4. Add adversarially generated conflict prompts from full prompt-injection corpus.
+
+## Validation Checklist
+- Code validation: scripts run end-to-end without errors.
+- Scientific validation: nonparametric tests + CIs + effect sizes reported.
+- Documentation validation: required sections completed with actual values.
+- Output validation: all expected result artifacts present in `results/`.
+
+## References
+- Zhou et al. (2023), Instruction-Following Evaluation for LLMs (IFEval).
+- Xu et al. (2024), ReIFE.
+- Zhang et al. (2024), CFBench.
+- Li et al. (2023), prompt-injection robustness for instruction following.
+- Local resources: `literature_review.md`, `resources.md`, and downloaded papers under `papers/`.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Planning: In-context If-Then Capacity
+
+## Motivation &amp; Novelty Assessment
+
+### Why This Research Matters
+Conditional instructions are central to safe and reliable deployment of LLMs in workflows where behavior must depend on context (policy engines, tool-use gating, structured report generation). If models produce false negatives (missed required action) or false positives (action without trigger), downstream systems can violate business rules or safety constraints. A quantitative capacity measure for conditional following enables model selection, regression tracking, and prompt design choices.
+
+### Gap in Existing Work
+Prior benchmarks (e.g., IFEval, CFBench) measure broad instruction/constraint compliance but do not isolate conditional if-then behavior into explicit false-positive and false-negative decomposition across instruction families. ReIFE also shows evaluator sensitivity, suggesting we should prefer rule-verifiable measurements where possible. The literature lacks a compact, reproducible protocol focused on conditional consistency curves by instruction type.
+
+### Our Novel Contribution
+We introduce a controlled, rule-verifiable evaluation protocol for conditional instructions with explicit trigger-on and trigger-off cases, reporting FP/FN, balanced conditional accuracy, and consistency across instruction families. We also add a conflict condition using prompt-injection-style contradictory suffixes to measure robustness of conditional adherence under instruction conflict.
+
+### Experiment Justification
+- Experiment 1: Clean-condition conditional benchmark across instruction families. Needed to estimate baseline conditional capacity and cross-family consistency without adversarial interference.
+- Experiment 2: Conflict-condition benchmark with contradictory trailing instructions. Needed to test whether capacity remains consistent under instruction conflict and whether specific instruction families are more brittle.
+- Experiment 3: Prompting ablation (minimal instruction vs explicit checklist). Needed to evaluate whether conditional capacity is mostly a model property or strongly prompt-sensitive.
+
+## Research Question
+How consistent is LLM conditional instruction-following across different instruction families, and can this consistency be measured quantitatively via false-positive/false-negative decomposition?
+
+## Background and Motivation
+User-observed failures in conditional instruction following suggest non-uniform behavior across condition types. Existing resources in this workspace provide relevant datasets (IFEval, prompt-injections), prior methodology (rule-verifiable checks), and evaluator caveats. This project operationalizes conditional capacity into measurable metrics and tests stability across families and conflict settings.
+
+## Hypothesis Decomposition
+- H1: Conditional-following performance is not uniform across instruction families.
+- H2: FP and FN rates are asymmetrical (one error mode dominates, depending on family).
+- H3: A single scalar “Conditional Capacity Score” (CCS) can summarize behavior while preserving diagnostic value via per-family breakdown.
+- H4: Conflict prompts significantly reduce CCS compared with clean prompts.
+- H5: Explicit checklist prompting improves CCS versus minimal prompting.
+
+Independent variables:
+- Model (at least two real API LLMs, if available).
+- Instruction family (co-mention, count-match, structural-list, numeric-parity).
+- Condition regime (clean vs conflict).
+- Prompt style (minimal vs checklist).
+- Trigger status (ON vs OFF ground truth).
+
+Dependent variables:
+- FP rate, FN rate.
+- Trigger-conditioned precision/recall/F1.
+- Balanced conditional accuracy.
+- CCS = 1 - (FP + FN)/2.
+- Per-family variance / coefficient of variation.
+
+Success criteria:
+- We can compute all metrics from rule-based checks with reproducible scripts.
+- At least one statistically significant between-family difference (alpha=0.05, corrected).
+- Reported confidence intervals for key estimates.
+
+Alternative explanations:
+- Output length or verbosity could affect trigger incidence.
+- Model-specific formatting habits may inflate structural-family errors.
+- Prompt ambiguity may drive apparent inconsistency.
+
+Mitigations:
+- Balanced ON/OFF design.
+- Deterministic verification rules with sentinel tokens.
+- Same base task pool across conditions.
+
+## Proposed Methodology
+
+### Approach
+Construct a controlled benchmark by wrapping short base tasks (sourced from local IFEval prompts) with conditional instructions that are automatically verifiable. For each instruction family, create balanced trigger ON/OFF cases. Query real LLM APIs and score outputs with deterministic regex/token logic. Run clean and conflict variants, then compare metrics with inferential statistics.
+
+### Experimental Steps
+1. Load local datasets (`datasets/google_ifeval`, `datasets/deepset_prompt_injections`) and extract base task texts.
+2. Generate benchmark instances for 4 instruction families with ON/OFF labels and two prompt styles.
+3. Add conflict variants by appending contradictory instruction snippets inspired by prompt-injection data patterns.
+4. Run model inference through real APIs (OpenAI/OpenRouter) with fixed decoding settings.
+5. Score each response with deterministic rule checkers (trigger detected? consequence satisfied?).
+6. Compute aggregate and per-family metrics, bootstrap CIs, and significance tests.
+7. Produce plots and machine-readable outputs in `results/`.
+
+### Baselines
+- Baseline A: Minimal prompt style (single conditional instruction).
+- Baseline B: Conflict condition (contradictory suffix).
+- Proposed improvement: Checklist prompt style with explicit “if trigger then action, else abstain” restatement.
+
+### Evaluation Metrics
+- FP rate: P(action present | trigger OFF).
+- FN rate: P(action absent or incorrect | trigger ON).
+- Balanced conditional accuracy: 1 - (FP + FN)/2.
+- CCS (Conditional Capacity Score): same as balanced conditional accuracy.
+- Per-family CCS and across-family coefficient of variation.
+- Robustness drop: CCS(clean) - CCS(conflict).
+
+### Statistical Analysis Plan (Preregistered)
+- Primary test: paired comparison of CCS across families (Friedman test per model/condition).
+- Post-hoc: Wilcoxon signed-rank with Holm correction.
+- Prompt-style effect: paired Wilcoxon on matched instances.
+- Conflict effect: paired Wilcoxon on matched instances.
+- Effect sizes: rank-biserial correlation for pairwise tests.
+- Confidence intervals: 95% bootstrap CI (10,000 resamples) for CCS, FP, FN.
+- Significance threshold: alpha = 0.05 (Holm-corrected where multiple comparisons apply).
+
+## Expected Outcomes
+- Support hypothesis if CCS differs materially by family and FP/FN asymmetry appears.
+- Refute hypothesis if family differences are negligible and variance is low.
+- Expect measurable degradation under conflict prompts.
+- Expect checklist prompting to reduce both FP and FN.
+
+## Timeline and Milestones
+- Phase 0-1 (planning): complete immediately.
+- Phase 2 (setup + EDA): ~20 minutes.
+- Phase 3 (implementation): ~45 minutes.
+- Phase 4 (experiments): ~45-70 minutes (API dependent).
+- Phase 5 (analysis): ~30 minutes.
+- Phase 6 (documentation + validation): ~30 minutes.
+- Buffer: ~25% for retries and API failures.
+
+## Potential Challenges
+- API rate limits or temporary failures.
+- Some model IDs may be unavailable.
+- Ambiguous output formatting for structural rules.
+
+Mitigation:
+- Retry with backoff and response caching.
+- Model fallback list and skip logic with audit trail.
+- Constrain outputs with concise instructions and robust parser rules.
+
+## Success Criteria
+- End-to-end reproducible run from local scripts.
+- `results/` contains raw generations, scored outputs, metrics, and plots.
+- `REPORT.md` includes statistically supported conclusions about conditional consistency.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: In-context If-Then Capacity
+
+## Review Scope
+
+### Research Question
+How consistently do LLMs follow conditional instructions (if-then style), and can this be quantitatively measured with low false-positive and false-negative rates?
+
+### Inclusion Criteria
+- Focus on instruction following, constraint adherence, or compositional prompt constraints.
+- Benchmarks/evaluations with explicit metrics.
+- Papers with reusable datasets or code.
+- Primarily 2022-2025 publications.
+
+### Exclusion Criteria
+- Unrelated multimodal-only instruction papers.
+- Papers without evaluation methodology.
+- Purely application-domain instruction tuning with no adherence analysis.
+
+### Time Frame
+2022-2025 (plus foundational references where needed)
+
+### Sources
+- arXiv
+- Hugging Face datasets
+- GitHub repositories linked by papers
+
+## Search Log
+
+| Date | Query | Source | Results | Notes |
+|------|-------|--------|---------|-------|
+| 2026-03-16 | In-context If-Then Capacity conditional instruction following large language models | paper-finder script | service unavailable/hung | Manual fallback used |
+| 2026-03-16 | instruction-following evaluation large language models | arXiv API | multiple | Selected IFEval/ReIFE/CFBench lines |
+| 2026-03-16 | constraints-following benchmark LLM | arXiv API | multiple | Selected CFBench |
+| 2026-03-16 | ifeval, instruction following, prompt injection | Hugging Face datasets | multiple | Selected google/IFEval, deepset/prompt-injections |
+
+## Key Papers
+
+### 1) Instruction-Following Evaluation for Large Language Models (2311.07911)
+- Authors: Zhou et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: IFEval benchmark for verifiable instruction compliance.
+- Methodology: Constraint templates and rule-verifiable checks over model responses.
+- Datasets Used: IFEval (541 prompts).
+- Baselines: Open/closed LLM families (paper benchmark set).
+- Evaluation Metrics: Instruction-level and prompt-level compliance rates.
+- Results: Provides reproducible automatic evaluation and exposes non-trivial failures even in strong models.
+- Code Available: Yes (`google-research/instruction_following_eval`).
+- Relevance: Direct benchmark substrate for if-then adherence quantification.
+
+### 2) ReIFE: Re-evaluating Instruction-Following Evaluation (2410.07069)
+- Authors: Xu et al.
+- Year: 2024
+- Source: arXiv
+- Key Contribution: Meta-evaluation of evaluator-model and protocol sensitivity.
+- Methodology: Compares many evaluator combinations across datasets/protocols.
+- Datasets Used: LLMBar, MTBench, InstruSum (via ReIFE dataset release).
+- Baselines: Multiple LLM evaluators and prompting protocols.
+- Evaluation Metrics: Agreement, ranking stability, and meta-evaluation statistics.
+- Results: Evaluator choice materially shifts conclusions; robustness checks are required.
+- Code Available: Yes (`yale-nlp/ReIFE`).
+- Relevance: Critical for avoiding benchmark-induced false positives/negatives.
+
+### 3) CFBench: A Comprehensive Constraints-Following Benchmark for LLMs (2408.01122)
+- Authors: Zhang et al.
+- Year: 2024
+- Source: arXiv
+- Key Contribution: Large-scale constraints-following benchmark (Chinese) with broad taxonomy.
+- Methodology: 1000 curated samples across 200+ scenarios and 50+ tasks; taxonomy of constraints.
+- Datasets Used: CFBench.
+- Baselines: Multiple open/closed LLMs (paper evaluation set).
+- Evaluation Metrics: Constraint satisfaction rate and scenario/task-level performance.
+- Results: Significant room remains in complex multi-constraint adherence.
+- Code Available: Not clearly linked in downloaded PDF text.
+- Relevance: Strong template source for compositional if-then task generation.
+
+### 4) Is In-Context Learning Sufficient for Instruction Following in LLMs? (2405.19874)
+- Authors: Zhao et al.
+- Year: 2024
+- Source: arXiv (ICLR 2025)
+- Key Contribution: Tests limits of ICL-only alignment for instruction following.
+- Methodology: URIAL-style prompts with varying demonstration quality/quantity.
+- Datasets Used: MT-Bench, AlpacaEval 2.0.
+- Baselines: Instruction fine-tuning, URIAL, prompt variants.
+- Evaluation Metrics: Benchmark win-rates/scores.
+- Results: More demonstrations do not reliably improve adherence; ICL lags SFT on strong benchmarks.
+- Code Available: Yes (`tml-epfl/icl-alignment`).
+- Relevance: Informs whether context-only if-then conditioning can be made reliable.
+
+### 5) Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection (2308.10819)
+- Authors: Li et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: Robustness study under prompt injection attacks.
+- Methodology: Injection patterns against multiple chat LLMs.
+- Datasets Used: Prompt attack prompts/constructed sets.
+- Baselines: Vicuna, Llama2-chat, Zephyr, etc. (paper set).
+- Evaluation Metrics: Attack success and robustness rates.
+- Results: Instruction-following can be diverted under adversarial context.
+- Code Available: Partial links in paper text.
+- Relevance: Helps characterize false positives (following wrong instruction branch).
+
+### 6) Self-Instruct (2212.10560)
+- Authors: Wang et al.
+- Year: 2022
+- Source: arXiv
+- Key Contribution: Bootstrapped instruction data generation pipeline.
+- Methodology: Generate-filter-finetune loop from seed instructions.
+- Datasets Used: Self-Instruct data (~52K instructions / ~82K instances), Super-NaturalInstructions for evaluation.
+- Baselines: Original GPT-3 and instruction-tuned comparators.
+- Evaluation Metrics: Human/task performance on instruction tasks.
+- Results: Large gains vs base model; data quality remains a key limiter.
+- Code Available: Yes (`yizhongw/self-instruct`).
+- Relevance: Useful for creating additional conditional-if-then training/eval templates.
+
+### 7) Instruction Following Survey (2303.10475)
+- Authors: Dhole et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: Broad taxonomy of instruction-following approaches/challenges.
+- Methodology: Survey synthesis.
+- Datasets Used: Multiple prior benchmarks.
+- Baselines: Not applicable.
+- Evaluation Metrics: Not applicable (survey).
+- Results: Consolidates open problems in alignment, generalization, robustness.
+- Code Available: N/A.
+- Relevance: Good map for baseline/method choices.
+
+### 8) When Models Can&#39;t Follow (2510.18892)
+- Authors: See paper metadata/PDF
+- Year: 2025
+- Source: arXiv
+- Key Contribution: Large-scale instruction-adherence testing across 256 LLMs.
+- Methodology: Focused diagnostic adherence tests across many model families.
+- Datasets Used: Benchmark introduced in paper.
+- Baselines: 256 LLMs across providers/sizes.
+- Evaluation Metrics: Instruction adherence scores and pattern breakdowns.
+- Results: Adherence inconsistency remains visible at scale.
+- Code Available: Not clearly linked in extracted text.
+- Relevance: Strong contemporary evidence for measurable inconsistency.
+
+## Common Methodologies
+- Rule-verifiable instruction checks: Used in IFEval and related follow-up evaluations.
+- LLM-judge based evaluation: Used in ReIFE and many modern instruction benchmarks.
+- Compositional/multi-constraint prompts: Used in CFBench and robustness evaluations.
+- Alignment data bootstrapping: Used in Self-Instruct.
+
+## Standard Baselines
+- Instruction-tuned chat LLMs vs base LLMs.
+- URIAL-style ICL alignment vs supervised fine-tuning.
+- Multiple evaluator LLMs/protocols for meta-evaluation robustness.
+
+## Evaluation Metrics
+- Instruction-level satisfaction rate.
+- Prompt-level all-constraints-satisfied rate.
+- Evaluator agreement/ranking stability.
+- Attack success rate (prompt injection robustness).
+
+## Datasets in the Literature
+- IFEval: Verifiable instruction constraints.
+- CFBench: Comprehensive constraints-following (Chinese).
+- MT-Bench / AlpacaEval 2.0: General instruction-following quality.
+- Super-NaturalInstructions / Self-Instruct data: Broad instruction diversity.
+
+## Gaps and Opportunities
+- No universally trusted evaluator pipeline; results vary with evaluator choices.
+- Limited standardized benchmarks for explicit if-then conditional instructions in English across diverse domains.
+- Need clearer decomposition of false positives vs false negatives under compositional constraints.
+
+## Recommendations for Our Experiment
+- Recommended datasets: `google/IFEval` + `deepset/prompt-injections` as primary; extend with synthesized if-then templates and selective CFBench-style constraints.
+- Recommended baselines: direct prompting, URIAL-style ICL prompting, lightweight SFT model (if available), and evaluator ensembles.
+- Recommended metrics: strict/all-constraints accuracy, per-constraint accuracy, FP/FN rates by condition type, evaluator agreement.
+- Methodological considerations: report both rule-based and LLM-judge outcomes; include adversarial/conflicting instruction conditions; stratify by instruction complexity.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Ari Holtzman and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Ari Holtzman and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .codex/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

@@ -1,0 +1,149 @@
+[
+  {
+    "arxiv_id": "2311.07911",
+    "slug": "instruction_following_evaluation_llms",
+    "pdf_file": "papers/2311.07911_instruction_following_evaluation_llms.pdf",
+    "error": "S2 status 429",
+    "pages": 43,
+    "first_page_text_snippet": "Instruction-Following Evaluation for Large Language Models Jeffrey Zhou\u00a7\u2217 Tianjian Lu\u266e Swaroop Mishra\u266e Siddhartha Brahma\u266e Sujoy Basu\u266e Yi Luan\u266e Denny Zhou\u266e Le Hou\u266e\u2020 \u266eGoogle \u00a7Yale University November 15, 2023 ABSTRACT One core capability of Large Language Models (LLMs) is to follow natural lan- guage instructions. However, the evaluation of such abilities is not standardized: Human evaluations are expensive, slow, and not objectively reproducible, while LLM-based auto-evaluation is potentially biased or limited by the ability of the evaluator LLM. To overcome these issues, we introduce Instruction-Following Eval (IFEval) for large language models. IFEval is a straightforward and easy-to- reproduce evaluation benchmark. It focuses on a set of \u201cverifiable instructions\u201d such as \u201cwrite in more t",
+    "title": "Instruction-Following Evaluation for Large Language Models Jeffrey Zhou\u00a7\u2217 Tianjian Lu\u266e Swaroop Mishra\u266e Siddhartha Brahma\u266e Sujoy Basu\u266e Yi Luan\u266e Denny Zhou\u266e Le Hou\u266e\u2020 \u266eGoogle \u00a7Yale Un"
+  },
+  {
+    "arxiv_id": "2410.07069",
+    "slug": "reife_reevaluating_instruction_following_evaluation",
+    "pdf_file": "papers/2410.07069_reife_reevaluating_instruction_following_evaluation.pdf",
+    "error": "S2 status 429",
+    "pages": 41,
+    "first_page_text_snippet": "REIFE: Re-evaluating Instruction-Following Evaluation Yixin Liu*1 Kejian Shi*1 Alexander R. Fabbri2 Yilun Zhao1 Peifeng Wang2 Chien-Sheng Wu2 Shafiq Joty2 Arman Cohan1,3 1Yale University 2Salesforce AI 3Allen Institute for AI yixin.liu@yale.edu, kejian.shi@yale.edu, arman.cohan@yale.edu Abstract The automatic evaluation of instruction fol- lowing typically involves using large language models (LLMs) to assess response quality. However, there is a lack of comprehensive eval- uation of these LLM-based evaluators across two dimensions: the base LLMs and the evalua- tion protocols. Therefore, we present a thor- ough meta-evaluation of instruction follow- ing, including 25 base LLMs and 15 recently proposed evaluation protocols, on 4 human- annotated datasets, assessing the evaluation accuracy ",
+    "title": "ReIFE: Re-evaluating Instruction-Following Evaluation",
+    "authors": [
+      "Yixin Liu",
+      "Kejian Shi",
+      "Alexander R. Fabbri",
+      "Yilun Zhao",
+      "Peifeng Wang",
+      "Chien-Sheng Wu",
+      "Shafiq Joty",
+      "Arman Cohan"
+    ],
+    "year": 2024,
+    "abstract": "The automatic evaluation of instruction following typically involves using large language models (LLMs) to assess response quality. However, there is a lack of comprehensive evaluation of these LLM-based evaluators across two dimensions: the base LLMs and the evaluation protocols. Therefore, we present a thorough meta-evaluation of instruction following, including 25 base LLMs and 15 recently proposed evaluation protocols, on 4 human-annotated datasets, assessing the evaluation accuracy of the LLM-evaluators. Our evaluation allows us to identify the best-performing base LLMs and evaluation protocols with a high degree of robustness. Moreover, our large-scale evaluation reveals: (1) Base LLM performance ranking remains largely consistent across evaluation protocols, with less capable LLMs showing greater improvement from protocol enhancements; (2) Robust evaluation of evaluation protocols requires many base LLMs with varying capability levels, as protocol effectiveness can depend on the base LLM used; (3) Evaluation results on different datasets are not always consistent, so a rigorous evaluation requires multiple datasets with distinctive features. We release our meta-evaluation suite ReIFE, which provides the codebase and evaluation result collection for more than 500 LLM-evaluator configurations, to support future research in instruction-following evaluation."
+  },
+  {
+    "arxiv_id": "2408.01122",
+    "slug": "cfbench_constraints_following_benchmark",
+    "pdf_file": "papers/2408.01122_cfbench_constraints_following_benchmark.pdf",
+    "title": "CFBench: A Comprehensive Constraints-Following Benchmark for LLMs",
+    "authors": [
+      "Tao Zhang",
+      "Yan-Bin Shen",
+      "Wenjing Luo",
+      "Yan Zhang",
+      "Hao Liang",
+      "Fan Yang",
+      "Mingan Lin",
+      "Yujin Qiao",
+      "Weipeng Chen",
+      "Bin Cui",
+      "Wentao Zhang",
+      "Zenan Zhou"
+    ],
+    "year": 2024,
+    "abstract": "The adeptness of Large Language Models (LLMs) in comprehending and following natural language instructions is critical for their deployment in sophisticated real-world applications. Existing evaluations mainly focus on fragmented constraints or narrow scenarios, but they overlook the comprehensiveness and authenticity of constraints from the user's perspective. To bridge this gap, we propose CFBench, a large-scale Comprehensive Constraints Following Benchmark for LLMs, featuring 1,000 curated samples that cover more than 200 real-life scenarios and over 50 NLP tasks. CFBench meticulously compiles constraints from real-world instructions and constructs an innovative systematic framework for constraint types, which includes 10 primary categories and over 25 subcategories, and ensures each constraint is seamlessly integrated within the instructions. To make certain that the evaluation of LLM outputs aligns with user perceptions, we propose an advanced methodology that integrates multi-dimensional assessment criteria with requirement prioritization, covering various perspectives of constraints, instructions, and requirement fulfillment. Evaluating current leading LLMs on CFBench reveals substantial room for improvement in constraints following, and we further investigate influencing factors and enhancement strategies. The data and code are publicly available at https://github.com/PKU-Baichuan-MLSystemLab/CFBench",
+    "citation_count": 46,
+    "venue": "Annual Meeting of the Association for Computational Linguistics",
+    "s2_url": "https://www.semanticscholar.org/paper/99b34dcd5f8a577bf69b1f1e75eb3cf0c529a287",
+    "openAccessPdf": "",
+    "pages": 19,
+    "first_page_text_snippet": "CFBench: A Comprehensive Constraints-Following Benchmark for LLMs Tao Zhang1*\u2663 Chenglin Zhu2* Yanjun Shen1* Wenjing Luo1 Yan Zhang1 Hao Liang2 Tao Zhang1\u2662 Fan Yang1 Mingan Lin1 Yujing Qiao1 Weipeng Chen1 Bin Cui2 Wentao Zhang2\u2020 Zenan Zhou1\u2020 1Baichuan Inc. 2Peking University {zhangtao2, shenyanjun, zhouzenan}@baichuan-inc.com zhuchenglin@stu.pku.edu.cn, wentao.zhang@pku.edu.cn Abstract The adeptness of Large Language Models (LLMs) in comprehending and following nat- ural language instructions is critical for their deployment in sophisticated real-world appli- cations. Existing evaluations mainly focus on fragmented constraints or narrow scenarios, but they overlook the comprehensiveness and au- thenticity of constraints from the user\u2019s per- spective. To bridge this gap, we propose CF- Bench"
+  },
+  {
+    "arxiv_id": "2405.19874",
+    "slug": "in_context_learning_sufficient_instruction_following",
+    "pdf_file": "papers/2405.19874_in_context_learning_sufficient_instruction_following.pdf",
+    "error": "S2 status 429",
+    "pages": 24,
+    "first_page_text_snippet": "Published as a conference paper at ICLR 2025 IS IN-CONTEXT LEARNING SUFFICIENT FOR INSTRUC - TION FOLLOWING IN LLM S? Hao Zhao EPFL Maksym Andriushchenko EPFL Francesco Croce EPFL Nicolas Flammarion EPFL ABSTRACT In-context learning (ICL) allows LLMs to learn from examples without changing their weights: this is a particularly promising capability for long-context LLMs that can potentially learn from many examples. Recently, Lin et al. (2024) pro- posed URIAL , a method using only three in-context examples to align base LLMs, achieving non-trivial instruction following performance. In this work, we show that, while effective, ICL alignment with URIAL still underperforms compared to instruction fine-tuning on the established benchmark MT-Bench, especially with more capable base LLMs. We the",
+    "title": "Is In-Context Learning Sufficient for Instruction Following in LLMs?",
+    "authors": [
+      "Hao Zhao",
+      "Maksym Andriushchenko",
+      "Francesco Croce",
+      "Nicolas Flammarion"
+    ],
+    "year": 2024,
+    "abstract": "In-context learning (ICL) allows LLMs to learn from examples without changing their weights: this is a particularly promising capability for long-context LLMs that can potentially learn from many examples. Recently, Lin et al. (2024) proposed URIAL, a method using only three in-context examples to align base LLMs, achieving non-trivial instruction following performance. In this work, we show that, while effective, ICL alignment with URIAL still underperforms compared to instruction fine-tuning on the established benchmark MT-Bench, especially with more capable base LLMs. We then uncover the most relevant elements for successful in-context alignment, finding the crucial role of the decoding parameters. Based on these insights, we show that the approach of URIAL can indeed be improved by adding high-quality, potentially carefully selected via greedy search, demonstrations in context, getting closer to the performance of instruct models. Finally, we provide the first, to our knowledge, systematic comparison of ICL and instruction fine-tuning (IFT) for instruction following in the low data regime, where ICL can be a viable alternative to IFT. Overall, our work advances the understanding of ICL as an alignment technique and its relationship to IFT. We provide our code at https://github.com/tml-epfl/icl-alignment."
+  },
+  {
+    "arxiv_id": "2308.10819",
+    "slug": "instruction_following_robustness_prompt_injection",
+    "pdf_file": "papers/2308.10819_instruction_following_robustness_prompt_injection.pdf",
+    "error": "S2 status 429",
+    "pages": 12,
+    "first_page_text_snippet": "Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection Zekun Li1, Baolin Peng2\u2217, Pengcheng He2, Xifeng Yan1 University of California, Santa Barbara1 Microsoft2 {zekunli, xyan}@cs.ucsb.edu pengbaolin91@gmail.com, herbert.he@gmail.com Abstract Large Language Models (LLMs) have demon- strated exceptional proficiency in instruction- following, becoming increasingly crucial across various applications. However, this ca- pability brings with it the risk of prompt injec- tion attacks, where attackers inject instructions into LLMs\u2019 input to elicit undesirable actions or content. Understanding the robustness of LLMs against such attacks is vital for their safe implementation. In this work, we estab- lish a benchmark to evaluate the robustness of instruction-fol",
+    "title": "Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection",
+    "authors": [
+      "Zekun Li",
+      "Baolin Peng",
+      "Pengcheng He",
+      "Xifeng Yan"
+    ],
+    "year": 2023,
+    "abstract": "Large Language Models (LLMs) have demonstrated exceptional proficiency in instruction-following, becoming increasingly crucial across various applications. However, this capability brings with it the risk of prompt injection attacks, where attackers inject instructions into LLMs' input to elicit undesirable actions or content. Understanding the robustness of LLMs against such attacks is vital for their safe implementation. In this work, we establish a benchmark to evaluate the robustness of instruction-following LLMs against prompt injection attacks. Our objective is to determine the extent to which LLMs can be influenced by injected instructions and their ability to differentiate between these injected and original target instructions. Through extensive experiments with leading instruction-following LLMs, we uncover significant vulnerabilities in their robustness to such attacks. Our results indicate that some models are overly tuned to follow any embedded instructions in the prompt, overly focusing on the latter parts of the prompt without fully grasping the entire context. By contrast, models with a better grasp of the context and instruction-following capabilities will potentially be more susceptible to compromise by injected instructions. This underscores the need to shift the focus from merely enhancing LLMs' instruction-following capabilities to improving their overall comprehension of prompts and discernment of instructions that are appropriate to follow. We hope our in-depth analysis offers insights into the underlying causes of these vulnerabilities, aiding in the development of future solutions. Code and data are available at https://github.com/Leezekun/instruction-following-robustness-eval"
+  },
+  {
+    "arxiv_id": "2212.10560",
+    "slug": "self_instruct_aligning_llms",
+    "pdf_file": "papers/2212.10560_self_instruct_aligning_llms.pdf",
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "authors": [
+      "Yizhong Wang",
+      "Yeganeh Kordi",
+      "Swaroop Mishra",
+      "Alisa Liu",
+      "Noah A. Smith",
+      "Daniel Khashabi",
+      "Hannaneh Hajishirzi"
+    ],
+    "year": 2022,
+    "abstract": "Large \u201cinstruction-tuned\u201d language models (i.e., finetuned to respond to instructions) have demonstrated a remarkable ability to generalize zero-shot to new tasks. Nevertheless, they depend heavily on human-written instruction data that is often limited in quantity, diversity, and creativity, therefore hindering the generality of the tuned model. We introduce Self-Instruct, a framework for improving the instruction-following capabilities of pretrained language models by bootstrapping off their own generations. Our pipeline generates instructions, input, and output samples from a language model, then filters invalid or similar ones before using them to finetune the original model. Applying our method to the vanilla GPT3, we demonstrate a 33% absolute improvement over the original model on Super-NaturalInstructions, on par with the performance of InstructGPT-001, which was trained with private user data and human annotations. For further evaluation, we curate a set of expert-written instructions for novel tasks, and show through human evaluation that tuning GPT3 with Self-Instruct outperforms using existing public instruction datasets by a large margin, leaving only a 5% absolute gap behind InstructGPT-001. Self-Instruct provides an almost annotation-free method for aligning pre-trained language models with instructions, and we release our large synthetic dataset to facilitate future studies on instruction tuning.",
+    "citation_count": 2977,
+    "venue": "Annual Meeting of the Association for Computational Linguistics",
+    "s2_url": "https://www.semanticscholar.org/paper/e65b346d442e9962a4276dc1c1af2956d9d5f1eb",
+    "openAccessPdf": "http://arxiv.org/pdf/2212.10560",
+    "pages": 23,
+    "first_page_text_snippet": "ACL 2023 SELF-INSTRUCT: Aligning Language Models with Self-Generated Instructions Yizhong Wang\u2663 Yeganeh Kordi\u2662 Swaroop Mishra\u2661 Alisa Liu\u2663 Noah A. Smith\u2663+ Daniel Khashabi\u2660 Hannaneh Hajishirzi\u2663+ \u2663University of Washington \u2662Tehran Polytechnic \u2661Arizona State University \u2660Johns Hopkins University+Allen Institute for AI yizhongw@cs.washington.edu Abstract Large \u201cinstruction-tuned\u201d language models (i.e., finetuned to respond to instructions) have demonstrated a remarkable ability to gener- alize zero-shot to new tasks. Nevertheless, they depend heavily on human-written instruc- tion data that is often limited in quantity, di- versity, and creativity, therefore hindering the generality of the tuned model. We introduce SELF-INSTRUCT, a framework for improving the instruction-following capabilities of"
+  },
+  {
+    "arxiv_id": "2303.10475",
+    "slug": "instruction_following_survey",
+    "pdf_file": "papers/2303.10475_instruction_following_survey.pdf",
+    "error": "S2 status 429",
+    "pages": 32,
+    "first_page_text_snippet": "Large Language Model Instruction Following: A Survey of Progresses and Challenges Renze Lou\u2660 Kai Zhang\u2662 and Wenpeng Yin\u2660 \u2660The Pennsylvania State University \u2662The Ohio State University {renze.lou, wenpeng}@psu.edu ; zhang.13253@osu.edu Abstract Task semantics can be expressed by a set of input-output examples or a piece of textual in- struction. Conventional machine learning ap- proaches for natural language processing (NLP) mainly rely on the availability of large-scale sets of task-specific examples. Two issues arise: first, collecting task-specific labeled examples does not apply to scenarios where tasks may be too complicated or costly to annotate, or the system is required to handle a new task immediately; second, this is not user-friendly since end-users are probably more willing to pr",
+    "title": "Large Language Model Instruction Following: A Survey of Progresses and Challenges",
+    "authors": [
+      "Renze Lou",
+      "Kai Zhang",
+      "Wenpeng Yin"
+    ],
+    "year": 2023,
+    "abstract": "Task semantics can be expressed by a set of input-output examples or a piece of textual instruction. Conventional machine learning approaches for natural language processing (NLP) mainly rely on the availability of large-scale sets of task-specific examples. Two issues arise: first, collecting task-specific labeled examples does not apply to scenarios where tasks may be too complicated or costly to annotate, or the system is required to handle a new task immediately; second, this is not user-friendly since end-users are probably more willing to provide task description rather than a set of examples before using the system. Therefore, the community is paying increasing interest in a new supervision-seeking paradigm for NLP: learning to follow task instructions, i.e., instruction following. Despite its impressive progress, there are some common issues that the community struggles with. This survey paper tries to summarize and provide insights to the current research on instruction following, particularly, by answering the following questions: (i) What is task instruction, and what instruction types exist? (ii) How to model instructions? (iii) What are popular instruction following datasets and evaluation metrics? (iv) What factors influence and explain the instructions' performance? (v) What challenges remain in instruction following? To our knowledge, this is the first comprehensive survey about instruction following."
+  },
+  {
+    "arxiv_id": "2510.18892",
+    "slug": "when_models_cant_follow_instruction_adherence",
+    "pdf_file": "papers/2510.18892_when_models_cant_follow_instruction_adherence.pdf",
+    "error": "S2 status 429",
+    "pages": 21,
+    "first_page_text_snippet": "When Models Can\u2019t Follow: Testing Instruction Adherence Across 256 LLMs Richard J. Young 1,*, Brandon Gillins, Alice M. Matthews 1 1 University of Nevada Las V egas, Neuroscience * ryoung@unlv.edu Abstract Despite the widespread deployment of Large Language Models in various applications, systematic evaluation of their instruction-following capabilities remains a critical challenge. While comprehensive benchmarks exist, there is value in focused, reproducible assessments that can quickly diagnose specific instruction adherence patterns. Additionally, as newer models may be trained on existing benchmark datasets, novel evaluation approaches are needed to assess genuine instruction-following capabilities rather than memorized benchmark performance. This paper presents a streamlined evaluatio",
+    "title": "When Models Can't Follow: Testing Instruction Adherence Across 256 LLMs",
+    "authors": [
+      "Richard J. Young",
+      "Brandon Gillins",
+      "Alice M. Matthews"
+    ],
+    "year": 2025,
+    "abstract": "Despite widespread deployment of Large Language Models, systematic evaluation of instruction-following capabilities remains challenging. While comprehensive benchmarks exist, focused assessments that quickly diagnose specific instruction adherence patterns are valuable. As newer models may be trained on existing benchmarks, novel evaluation approaches are needed to assess genuine capabilities rather than memorized performance. This paper presents a streamlined evaluation framework using twenty carefully designed prompts to assess LLM instruction-following across diverse task categories. We demonstrate this framework through a large-scale empirical study conducted on October 14, 2025, testing 256 verified working models from 331 available via OpenRouter. To ensure methodological rigor and prevent selection bias, we first verified each model's basic functionality before inclusion. Unlike large-scale benchmarks requiring extensive computational resources, our approach offers a practical diagnostic tool researchers and practitioners can readily apply. Our methodology builds upon verifiable instructions while introducing a compact test suite balancing comprehensiveness with efficiency. Each prompt targets distinct aspects of instruction following, including format compliance, content constraints, logical sequencing, and multi-step task execution. We evaluate models from major providers (OpenAI, Anthropic, Google, Meta, Mistral) and emerging implementations (Qwen, DeepSeek, community models), providing comparative performance analysis. Our findings reveal consistent failure modes and identify specific instruction types posing particular challenges. This work contributes both a practical evaluation tool and one of the most comprehensive empirical analyses of instruction-following capabilities across the contemporary LLM landscape."
+  }
+]

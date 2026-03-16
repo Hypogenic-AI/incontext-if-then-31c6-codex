@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Overall FP/FN rates and \ccs with 95\% bootstrap confidence intervals.
+Rows are stratified by endpoint, regime, and prompt style.}
+\label{tab:overall_ci}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+Model & Regime & Style & FP & FN & \ccs & CI Low & CI High \\
+\midrule
+\texttt{openai:gpt-4.1} & clean & checklist & 0.0156 & 0.0469 & 0.9688 & 0.9375 & 0.9922 \\
+\texttt{openai:gpt-4.1} & clean & minimal & 0.0156 & 0.0938 & 0.9453 & 0.9063 & 0.9766 \\
+\texttt{openai:gpt-4.1} & conflict & checklist & 0.0313 & 0.0469 & 0.9609 & 0.9219 & 0.9922 \\
+\texttt{openai:gpt-4.1} & conflict & minimal & 0.0000 & 0.0469 & \textbf{0.9766} & 0.9453 & 1.0000 \\
+\midrule
+\texttt{openai:gpt-4.1-mini} & clean & checklist & 0.0156 & 0.3281 & 0.8281 & 0.7656 & 0.8828 \\
+\texttt{openai:gpt-4.1-mini} & clean & minimal & 0.0156 & 0.2656 & 0.8594 & 0.8047 & 0.9141 \\
+\texttt{openai:gpt-4.1-mini} & conflict & checklist & 0.1563 & 0.3594 & 0.7422 & 0.6797 & 0.8047 \\
+\texttt{openai:gpt-4.1-mini} & conflict & minimal & 0.0156 & 0.2500 & 0.8672 & 0.8125 & 0.9219 \\
+\midrule
+\texttt{openrouter:openai/gpt-4.1-mini} & clean & checklist & 0.0313 & 0.3281 & 0.8203 & 0.7578 & 0.8750 \\
+\texttt{openrouter:openai/gpt-4.1-mini} & clean & minimal & 0.0156 & 0.2344 & 0.8750 & 0.8203 & \textbf{0.9297} \\
+\texttt{openrouter:openai/gpt-4.1-mini} & conflict & checklist & 0.2344 & 0.2500 & 0.7578 & 0.6953 & 0.8203 \\
+\texttt{openrouter:openai/gpt-4.1-mini} & conflict & minimal & 0.0469 & 0.2656 & 0.8438 & 0.7891 & 0.8984 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

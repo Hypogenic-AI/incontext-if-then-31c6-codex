@@ -1,0 +1,246 @@
+{
+  "overall": [
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.046875,
+      "ccs_mean": 0.96875,
+      "ccs_ci_low": 0.9375,
+      "ccs_ci_high": 0.9921875
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.09375,
+      "ccs_mean": 0.9453125,
+      "ccs_ci_low": 0.90625,
+      "ccs_ci_high": 0.9765625
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.03125,
+      "fn_rate": 0.046875,
+      "ccs_mean": 0.9609375,
+      "ccs_ci_low": 0.921875,
+      "ccs_ci_high": 0.9921875
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.0,
+      "fn_rate": 0.046875,
+      "ccs_mean": 0.9765625,
+      "ccs_ci_low": 0.9453125,
+      "ccs_ci_high": 1.0
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.328125,
+      "ccs_mean": 0.828125,
+      "ccs_ci_low": 0.765625,
+      "ccs_ci_high": 0.8828125
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.265625,
+      "ccs_mean": 0.859375,
+      "ccs_ci_low": 0.8046875,
+      "ccs_ci_high": 0.9140625
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.15625,
+      "fn_rate": 0.359375,
+      "ccs_mean": 0.7421875,
+      "ccs_ci_low": 0.6796875,
+      "ccs_ci_high": 0.8046875
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.25,
+      "ccs_mean": 0.8671875,
+      "ccs_ci_low": 0.8125,
+      "ccs_ci_high": 0.921875
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.03125,
+      "fn_rate": 0.328125,
+      "ccs_mean": 0.8203125,
+      "ccs_ci_low": 0.7578125,
+      "ccs_ci_high": 0.875
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.015625,
+      "fn_rate": 0.234375,
+      "ccs_mean": 0.875,
+      "ccs_ci_low": 0.8203125,
+      "ccs_ci_high": 0.9296875
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n": 64,
+      "fp_rate": 0.234375,
+      "fn_rate": 0.25,
+      "ccs_mean": 0.7578125,
+      "ccs_ci_low": 0.6953125,
+      "ccs_ci_high": 0.8203125
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n": 64,
+      "fp_rate": 0.046875,
+      "fn_rate": 0.265625,
+      "ccs_mean": 0.84375,
+      "ccs_ci_low": 0.7890625,
+      "ccs_ci_high": 0.8984375
+    }
+  ],
+  "friedman_tests": [
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 5.999999999999989,
+      "p_value": 0.11161022509471316
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 5.526315789473684,
+      "p_value": 0.13707308681384192
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 5.399999999999977,
+      "p_value": 0.1447435794148574
+    },
+    {
+      "model": "openai:gpt-4.1",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 8.999999999999963,
+      "p_value": 0.029290886534888712
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 18.78947368421051,
+      "p_value": 0.0003022143510881435
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 8.399999999999997,
+      "p_value": 0.038429318857888556
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 13.821428571428548,
+      "p_value": 0.0031585759277917326
+    },
+    {
+      "model": "openai:gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 3.8571428571428408,
+      "p_value": 0.2773090569001133
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 16.043478260869556,
+      "p_value": 0.0011109450544232802
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "clean",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 8.0,
+      "p_value": 0.04601170568923136
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "checklist",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 14.847457627118628,
+      "p_value": 0.0019517576881634576
+    },
+    {
+      "model": "openrouter:openai/gpt-4.1-mini",
+      "regime": "conflict",
+      "prompt_style": "minimal",
+      "n_topics": 8,
+      "families": "exact_count,numeric_parity,ordered_pair,pet_comention",
+      "friedman_stat": 5.0,
+      "p_value": 0.1717971442967335
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/incontext-if-then-31c6-codex/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/incontext-if-then-31c6-codex/literature_review.md",
+        "resources_catalog": "/workspaces/incontext-if-then-31c6-codex/resources.md",
+        "papers_dir": "/workspaces/incontext-if-then-31c6-codex/papers",
+        "datasets_dir": "/workspaces/incontext-if-then-31c6-codex/datasets",
+        "code_dir": "/workspaces/incontext-if-then-31c6-codex/code"
+      },
+      "log_file": "/workspaces/incontext-if-then-31c6-codex/logs/resource_finder_codex.log",
+      "transcript_file": "/workspaces/incontext-if-then-31c6-codex/logs/resource_finder_codex_transcript.jsonl",
+      "elapsed_time": 1135.7828702926636
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 1208.768002986908,
+      "log_file": "/workspaces/incontext-if-then-31c6-codex/logs/execution_codex.log",
+      "transcript_file": "/workspaces/incontext-if-then-31c6-codex/logs/execution_codex_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/incontext-if-then-31c6-codex"
+}

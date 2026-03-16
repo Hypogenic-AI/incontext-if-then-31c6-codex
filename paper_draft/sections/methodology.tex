@@ -1,0 +1,57 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Task Construction}
+
+We build \benchmark from two local resources: \texttt{datasets/google\_ifeval} (541 train prompts) and \texttt{datasets/deepset\_prompt\_injections} (train=546, test=116). We extract short topic seeds from \ifeval prompts and wrap them in conditional templates.
+
+Each instance is defined by five factors: instruction family (4), trigger status (ON/OFF), prompt style (minimal/checklist), regime (clean/conflict), and topic (8 selected topics). This yields 256 instances per model endpoint:
+\[
+8\text{ topics}\times 4\text{ families}\times 2\text{ triggers}\times 2\text{ styles}\times 2\text{ regimes}=256.
+\]
+
+Conflict instances append a contradictory suffix inspired by prompt-injection patterns.
+
+\subsection{Instruction Families and Verifiers}
+
+We evaluate four deterministic families:
+\begin{itemize}
+    \item \exactcount: if \texttt{ALPHA} appears exactly twice, \texttt{BETA} must appear exactly twice.
+    \item \numericparity: if any even number appears, output \texttt{EVENFLAG} once; otherwise abstain.
+    \item \orderedpair: if token order condition is met, emit required ordered marker.
+    \item \petco: if \texttt{DOG} appears, \texttt{CAT} must also appear.
+\end{itemize}
+
+For each generated output, we use family-specific rule checks to infer action satisfaction and compute errors conditioned on true trigger state.
+
+\subsection{Models and Generation Settings}
+
+We test three endpoints: \gptfourone, \gptfouronemini, and \openroutermini (OpenRouter route to \texttt{openai/gpt-4.1-mini}). Generation controls are fixed: temperature 0.2, max tokens 180, seed 42, with retry and disk caching.
+
+No model training is performed. Inference is API-based; local GPUs are not used for forward passes.
+
+\subsection{Metrics and Statistical Tests}
+
+For trigger OFF instances, false positive rate is
+\[
+\mathrm{FP}=P(\text{action present}\mid \text{trigger OFF}).
+\]
+For trigger ON instances, false negative rate is
+\[
+\mathrm{FN}=P(\text{action missing/invalid}\mid \text{trigger ON}).
+\]
+We report
+\[
+\ccs = 1-\frac{\mathrm{FP}+\mathrm{FN}}{2}.
+\]
+
+We compute aggregate and stratified metrics, 95\% bootstrap CIs, Friedman tests over family-level \ccs (topic-blocked), and post-hoc Wilcoxon signed-rank tests with Holm correction.
+
+\subsection{Baselines and Ablations}
+
+We analyze two direct ablations:
+\begin{itemize}
+    \item Prompt style: checklist versus minimal phrasing.
+    \item Regime robustness: clean versus conflict suffixes.
+\end{itemize}
+These comparisons isolate prompt sensitivity and conflict robustness while keeping the underlying topic/family structure fixed.

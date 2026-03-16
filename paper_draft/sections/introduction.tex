@@ -1,0 +1,22 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Many production LLM systems implement policy logic as conditional rules: if a trigger appears, execute an action; otherwise abstain. This pattern is common in tool-use gating, safety checks, and structured report generation. Small conditional errors can cascade into downstream failures.
+
+\para{{\bf Why is this hard to measure?}} Existing instruction-following benchmarks show that modern models still miss explicit constraints \cite{zhou2023ifeval,zhang2024cfbench}. However, most aggregate metrics do not separate false positives (taking an action when trigger is off) from false negatives (missing a required action when trigger is on). This distinction matters operationally: FP and FN failures violate different guarantees.
+
+\para{{\bf What is missing in prior work?}} \ifeval emphasizes verifiable constraints \cite{zhou2023ifeval}, and ReIFE shows evaluator sensitivity in LLM-judge pipelines \cite{xu2024reife}. Yet there is limited evaluation focused on in-context if-then behavior with explicit FP/FN decomposition across multiple conditional families and conflict settings.
+
+\para{{\bf Our approach.}} We introduce \benchmark, a rule-verifiable protocol for conditional instruction following. We generate balanced trigger-on/off instances across four instruction families, two prompt styles, and clean versus conflict regimes. We then score each output with deterministic family-specific rules and report FP, FN, and \ccs.
+
+\para{{\bf Quantitative preview.}} Across 768 API generations, \gptfourone reaches mean \ccs 0.9629, while \gptfouronemini and \openroutermini each reach 0.8242. The largest recurring weakness is \exactcount false negatives. Family effects are significant in several mini-model settings (e.g., Friedman $p=3.02\times 10^{-4}$ for \gptfouronemini, clean/checklist).
+
+Our main contributions are:
+\begin{itemize}
+    \item We propose a compact, rule-verifiable benchmark for in-context if-then capacity with explicit FP/FN decomposition.
+    \item We conduct a controlled 4-family $\times$ 2-trigger $\times$ 2-style $\times$ 2-regime evaluation over three real endpoints.
+    \item We provide statistically grounded analysis (bootstrap CIs and nonparametric tests) showing family-dependent brittleness, especially for mini endpoints.
+    \item We release a reproducible evaluation protocol suitable for model selection and regression testing in agent systems.
+\end{itemize}
+
+\para{{\bf Paper organization.}} \secref{sec:related_work} reviews prior benchmarks, \secref{sec:methodology} details the protocol, \secref{sec:results} reports quantitative results, and \secref{sec:discussion} discusses implications and limitations.

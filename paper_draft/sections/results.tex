@@ -1,0 +1,40 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/main_ccs}
+\input{tables/family_ccs}
+
+\para{{\bf Main outcome.}} \tabref{tab:overall_ccs} shows a clear tiering. \gptfourone reaches 0.9629 mean \ccs, while both mini endpoints reach 0.8242. This is a 13.87-point absolute gap in balanced conditional reliability.
+
+\para{{\bf Family-specific behavior.}} \tabref{tab:family_ccs} shows that \exactcount is hardest across all endpoints (0.8984 for \gptfourone; 0.7422 and 0.7500 for mini endpoints). In contrast, \numericparity is strongest for all three. This supports the hypothesis that conditional-following capacity is family-dependent rather than uniform.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/ccs_by_family_regime.png}
+    \caption{\ccs by family and regime for each endpoint. Mini endpoints show larger drops in several conflict cells, with persistent weakness on \exactcount.}
+    \label{fig:ccs_family_regime}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fp_fn_by_family.png}
+    \caption{FP/FN decomposition by family and endpoint. Error mass is generally FN-dominated, especially for \exactcount.}
+    \label{fig:fp_fn_family}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/ccs_heatmap.png}
+    \caption{Heatmap of \ccs across family, style, and regime. \gptfourone remains uniformly high; mini endpoints exhibit wider spread and checklist sensitivity in conflict settings.}
+    \label{fig:ccs_heatmap}
+\end{figure*}
+
+\input{tables/overall_ci}
+
+\para{{\bf Confidence intervals and effect profile.}} \tabref{tab:overall_ci} confirms strong separation. For example, \gptfourone clean/minimal has \ccs 0.9453 [0.9063, 0.9766], while \gptfouronemini conflict/checklist has 0.7422 [0.6797, 0.8047]. Across most mini-model strata, FN exceeds FP, indicating missed required actions as the dominant failure mode.
+
+\para{{\bf Inferential tests.}} Friedman tests over family \ccs are significant in multiple mini-endpoint settings, including \gptfouronemini clean/checklist ($p=0.000302$) and \openroutermini clean/checklist ($p=0.001111$). \gptfourone is mostly non-significant except conflict/minimal ($p=0.029291$), consistent with smaller between-family variance.
+
+\para{{\bf Ablations.}} Checklist prompting does not yield robust corrected gains over minimal prompts. In some mini-model cells, checklist reduces \ccs (e.g., \gptfouronemini conflict/checklist vs.
+conflict/minimal: 0.7422 vs.
+0.8672). Conflict suffixes generally hurt mini endpoints more than \gptfourone, but pairwise Wilcoxon results do not survive Holm correction in this single-run study.

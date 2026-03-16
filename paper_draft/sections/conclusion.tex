@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced \benchmark, a rule-verifiable benchmark for in-context if-then instruction following with explicit FP/FN decomposition. Across 768 real API generations, we found that conditional reliability varies strongly by instruction family for mini endpoints, while \gptfourone remains more uniform and higher overall.
+
+The key empirical finding is consistent: count-sensitive conditional rules are the main failure source, and errors are predominantly false negatives. This pattern is masked by single aggregate adherence scores and becomes clear under trigger-conditioned analysis.
+
+Future work should expand topic coverage (30--50 topics), include additional providers and frontier models, run repeated-seed/temperature sweeps, and extend beyond marker tokens to semantic conditions. We expect these extensions to sharpen statistical power and improve deployment-facing model selection.

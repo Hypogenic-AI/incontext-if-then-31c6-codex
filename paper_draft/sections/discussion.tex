@@ -1,0 +1,12 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{{\bf Interpretation.}} The central result is that conditional instruction following should be treated as a structured capability profile, not a binary property. \Figref{fig:fp_fn_family} shows that most failures are false negatives, especially in counting conditions. This suggests that models often recognize trigger context but fail to execute exact consequences.
+
+\para{{\bf Practical implications.}} For agent design, FP/FN asymmetry matters more than a single aggregate score. Systems that require strict abstention should optimize FP, while systems that require mandatory actions should optimize FN. \benchmark makes this trade-off visible with deterministic checks.
+
+\para{{\bf Why count-sensitive rules fail.}} \exactcount combines trigger detection and consequence counting, requiring two exact compositional constraints in one output. The observed FN pattern is consistent with partial rule completion: models satisfy the antecedent text pattern but under-produce the required consequent count.
+
+\para{{\bf Limitations.}} This study uses 8 topics and a single run per endpoint, so interval estimates are informative but not final. We test one flagship endpoint and two mini variants, and conflict prompts use one suffix style. The benchmark is token-marker based and does not yet include semantic conditional reasoning (e.g., coreference-driven triggers).
+
+\para{{\bf Broader implications.}} Rule-verifiable conditional benchmarks can serve as lightweight release gates for model updates. The same protocol can be embedded in CI pipelines to catch regressions in policy-critical behaviors before deployment.

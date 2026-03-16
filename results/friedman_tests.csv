@@ -1,0 +1,13 @@
+model,regime,prompt_style,n_topics,families,friedman_stat,p_value
+openai:gpt-4.1,clean,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",5.999999999999989,0.11161022509471316
+openai:gpt-4.1,clean,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",5.526315789473684,0.13707308681384192
+openai:gpt-4.1,conflict,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",5.399999999999977,0.1447435794148574
+openai:gpt-4.1,conflict,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",8.999999999999963,0.029290886534888712
+openai:gpt-4.1-mini,clean,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",18.78947368421051,0.0003022143510881435
+openai:gpt-4.1-mini,clean,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",8.399999999999997,0.038429318857888556
+openai:gpt-4.1-mini,conflict,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",13.821428571428548,0.0031585759277917326
+openai:gpt-4.1-mini,conflict,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",3.8571428571428408,0.2773090569001133
+openrouter:openai/gpt-4.1-mini,clean,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",16.043478260869556,0.0011109450544232802
+openrouter:openai/gpt-4.1-mini,clean,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",8.0,0.04601170568923136
+openrouter:openai/gpt-4.1-mini,conflict,checklist,8,"exact_count,numeric_parity,ordered_pair,pet_comention",14.847457627118628,0.0019517576881634576
+openrouter:openai/gpt-4.1-mini,conflict,minimal,8,"exact_count,numeric_parity,ordered_pair,pet_comention",5.0,0.1717971442967335

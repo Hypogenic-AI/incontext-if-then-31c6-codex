@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Family-level mean \ccs by endpoint. Best value in each column is in \textbf{bold}.}
+\label{tab:family_ccs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & \exactcount & \numericparity & \orderedpair & \petco \\
+\midrule
+\texttt{openai:gpt-4.1} & \textbf{0.8984} & \textbf{0.9766} & \textbf{0.9922} & \textbf{0.9844} \\
+\texttt{openai:gpt-4.1-mini} & 0.7422 & 0.9531 & 0.7891 & 0.8125 \\
+\texttt{openrouter:openai/gpt-4.1-mini} & 0.7500 & 0.9219 & 0.8516 & 0.7734 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

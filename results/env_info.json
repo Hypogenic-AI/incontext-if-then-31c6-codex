@@ -1,0 +1,19 @@
+{
+  "python": "3.12.8 (main, Dec 19 2024, 14:33:20) [Clang 18.1.8 ]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+  "libraries": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "datasets": "4.7.0",
+    "openai": "2.28.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "statsmodels": "0.14.6"
+  },
+  "gpu": [
+    "name, memory.total [MiB], memory.free [MiB]",
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 24161 MiB",
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 24161 MiB"
+  ]
+}
